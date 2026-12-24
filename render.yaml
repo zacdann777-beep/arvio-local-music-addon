@@ -1,0 +1,27 @@
+# Render blueprint: deploy this repository as an HTTPS web service.
+# 1. Push the repo to GitHub.
+# 2. In Render: New -> Blueprint -> select the repo.
+# 3. Copy the public https://<service>.onrender.com URL.
+#
+# Note: Render's free plan spins the service down after inactivity, so the
+# first request from ARVIO after a pause can be slow. Use a paid instance,
+# Fly.io, Railway or a small VPS if you need it always warm.
+services:
+  - type: web
+    name: local-music
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 7000
+      - key: HOST
+        value: 0.0.0.0
+      - key: MUSIC_FOLDER
+        # Default to home Music folder; Render will replace with repo root path
+        # Users set this via environment or it defaults to ~/Music
+      - key: ADDON_TOKEN
+        # Optional secret prefix; leave empty for public access
+        sensitive: true
+      - key: CACHE_TTL
+        value: "300"

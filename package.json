@@ -1,0 +1,24 @@
+{
+  "name": "local-music-addon",
+  "version": "1.0.0",
+  "description": "ARVIO music addon: streams a music folder from this device to ARVIO on the TV. Deployable on Render/Docker, independent of the phone.",
+  "license": "MIT",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "arvio",
+    "stremio-addon",
+    "music-addon"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mime": "^4.0.1"
+  }
+}
